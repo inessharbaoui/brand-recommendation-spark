@@ -1,0 +1,15 @@
+venv*/
+__pycache__/
+/bench_data/
+/clean*/
+/products/
+/models/
+/tmp/
+/code/auxiliaires/
+/*.py
+/*.txt
+*.parquet
+*.jsonl
+*.zip
+*.bak
+.env
