@@ -52,7 +52,7 @@ print(B.round(2).to_string(index=False))
 print("   median stars-only:", round(B["stars_train_vs_test"].median(), 2),
       "| median aspect-based:", round(B["aspect_train_vs_test"].median(), 2),
       "| aspect better in", int(B["aspect_better"].sum()), "of", len(B), "types")
-A.to_csv(rf"{BASE}\logs\eval_stability.csv", index=False)
-B.to_csv(rf"{BASE}\logs\eval_prediction.csv", index=False)
+A.to_csv(rf"{BASE}\results\logs\score_stability.csv", index=False)
+B.to_csv(rf"{BASE}\results\logs\score_prediction.csv", index=False)
 print("seconds:", round(time.time() - t0))
 spark.stop()

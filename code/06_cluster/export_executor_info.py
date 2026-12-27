@@ -19,9 +19,9 @@ df = s.range(0, 8, 1, 8).selectExpr(
     "reflect('java.lang.System','getProperty','java.version') as java_version")
 
 pdf = df.toPandas()
-os.makedirs(r"C:\electronics_project\outputs", exist_ok=True)
+os.makedirs(r"C:\electronics_project\results", exist_ok=True)
 stamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-base = r"C:\electronics_project\outputs\cluster_test_" + stamp
+base = r"C:\electronics_project\results\cluster_test_" + stamp
 pdf.to_csv(base + ".csv", index=False, encoding="utf-8-sig")
 pdf.to_csv(base + "_excel_fr.csv", index=False, sep=";", decimal=",", encoding="utf-8-sig")
 print(pdf)

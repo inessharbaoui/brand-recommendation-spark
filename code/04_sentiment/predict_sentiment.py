@@ -29,7 +29,7 @@ for t in types:
     n = spark.read.parquet(out).count()
     sec = round(time.time() - t0)
     print(t, n, "rows,", sec, "s")
-    with open(rf"{BASE}\logs\sentiment_runtime_pc1.csv", "a", encoding="utf-8") as f:
+    with open(rf"{BASE}\results\logs\sentiment_prediction_times.csv", "a", encoding="utf-8") as f:
         f.write(f"{t},{n},{sec}\n")
 spark.stop()
 

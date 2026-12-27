@@ -1,7 +1,7 @@
 ﻿import re, os, csv, time, argparse
 from pyspark.sql import SparkSession, functions as F, Window
-from aspects_dict import COMMON, SPECIFIC
-from aspects_dict_more import MORE
+from aspect_keywords import COMMON, SPECIFIC
+from aspect_keywords_extra import MORE
 
 BASE = r"C:\electronics_project"
 ALL = {**SPECIFIC, **MORE}
@@ -77,7 +77,7 @@ for t in TYPES:
     a.groupBy("aspect").count().orderBy(F.desc("count")).show(20, False)
     sec = round(time.time() - t0)
     print("   seconds:", sec)
-    with open(rf"{BASE}\logs\aspects_runtime_pc1.csv", "a", encoding="utf-8") as f:
+    with open(rf"{BASE}\results\logs\aspect_extraction_times.csv", "a", encoding="utf-8") as f:
         f.write(f"{MODE},{t},{n},{sec}\n")
 
 if SAMPLE > 0 and check_rows:

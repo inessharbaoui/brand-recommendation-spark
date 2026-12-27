@@ -10,7 +10,7 @@ PRODUCT = sys.argv[1] if len(sys.argv) > 1 else "earbuds"
 RAW = sys.argv[2] if len(sys.argv) > 2 else "battery:5,sound:3,price:2"
 WEIGHTS = {a: float(w) for a, w in (x.split(":") for x in RAW.split(","))}
 MIN_N, TOP = 500, 10
-OUT = r"C:\electronics_project\outputs"
+OUT = r"C:\electronics_project\results"
 total = sum(WEIGHTS.values())
 names = list(WEIGHTS)
 

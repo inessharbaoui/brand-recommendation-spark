@@ -27,9 +27,20 @@ L'étape de recommandation a été exécutée sur un cluster Spark Standalone (3
 - 406 lignes de score sont marquées à faible confiance.
 - La détection des aspects repose sur des mots-clés, sans modèle d'apprentissage.
 
-## Principaux scripts
+## Organisation du dépôt
 
-`clean_reviews.py`, `aspects_run.py`, `sentiment_train.py`, `brand_scores.py`, `final_scores.py`, `job_cluster3.py`
+| Dossier | Contenu |
+|---|---|
+| `code/01_collecte/` | Collecte des avis (Google Colab) |
+| `code/02_nettoyage/` | Nettoyage et vérification des données |
+| `code/03_aspects/` | Extraction des aspects |
+| `code/04_sentiment/` | Analyse de sentiment |
+| `code/05_scores/` | Scores par marque et recommandation |
+| `code/06_cluster/` | Exécution Spark Standalone |
+| `code/07_dashboard/` | Tableau de bord |
+| `code/08_performance/` | Mesures de performance |
+| `results/` | Résultats, journaux et graphiques |
+| `presentation/` | Présentation HTML (à télécharger puis ouvrir dans un navigateur) |
 
 ## Données
 
