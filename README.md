@@ -1,14 +1,14 @@
- <div align="center">
+<div align="center">
 
 # Recommandation de marques avec Apache Spark
 
 **Projet Big Data · ESEN · 2026–2027**
 
-_Analyse de millions d’avis Amazon Electronics pour comparer les marques selon les aspects des produits._
+*Analyse de millions d’avis Amazon Electronics pour comparer les marques selon les aspects des produits.*
 
 <br/>
 
-![Pipeline du projet](.github/images/project-overview.png)
+![Pipeline du projet](images/project-overview.png)
 
 **Ines Harbaoui · Maram Joubali · Nawres Medfai**
 
@@ -26,19 +26,19 @@ La collecte a été réalisée avec Python dans Google Colab. Les traitements de
 
 ## Chiffres clés
 
-| Indicateur                                         |         Valeur |
-| :------------------------------------------------- | -------------: |
-| Avis Amazon Electronics collectés                  | **13 841 263** |
-| Avis conservés après nettoyage                     | **13 674 395** |
-| Avis supprimés                                     |    **166 868** |
-| Types de produits traités                          |         **20** |
-| Lignes phrase–aspect                               | **10 957 442** |
-| Phrases d’entraînement                             |    **457 478** |
-| AUC sur étiquettes faibles                         |      **0,758** |
-| Précision sur 200 phrases annotées manuellement    |     **58,5 %** |
-| Scores marque–produit–aspect                       |      **1 733** |
-| Lignes de recommandations produites par le cluster |        **687** |
-| Lignes de score à faible confiance                 |        **406** |
+| Indicateur | Valeur |
+|:--|--:|
+| Avis Amazon Electronics collectés | **13 841 263** |
+| Avis conservés après nettoyage | **13 674 395** |
+| Avis supprimés | **166 868** |
+| Types de produits traités | **20** |
+| Lignes phrase–aspect | **10 957 442** |
+| Phrases d’entraînement | **457 478** |
+| AUC sur étiquettes faibles | **0,758** |
+| Précision sur 200 phrases annotées manuellement | **58,5 %** |
+| Scores marque–produit–aspect | **1 733** |
+| Lignes de recommandations produites par le cluster | **687** |
+| Lignes de score à faible confiance | **406** |
 
 ## Pipeline de traitement
 
@@ -65,7 +65,7 @@ La collecte a été exécutée dans Google Colab à l’aide de Python. Le fichi
 - **71 fichiers Parquet** générés.
 - Volume stocké indiqué dans la présentation : **3,12 Go**.
 
-![Collecte des données](.github/images/data-collection.png)
+![Collecte des données](images/data-collection.png)
 
 ### 2. Nettoyage avec PySpark
 
@@ -75,13 +75,13 @@ Les données ont été lues depuis les fichiers Parquet, puis nettoyées avec Py
 - suppression des doublons selon `user_id`, `parent_asin` et `timestamp` ;
 - conversion du timestamp en date et ajout des colonnes `review_date` et `year`.
 
-| Étape           | Nombre d’avis |
-| :-------------- | ------------: |
-| Avant nettoyage |    13 841 263 |
-| Après nettoyage |    13 674 395 |
-| Supprimés       |       166 868 |
+| Étape | Nombre d’avis |
+|:--|--:|
+| Avant nettoyage | 13 841 263 |
+| Après nettoyage | 13 674 395 |
+| Supprimés | 166 868 |
 
-![Résultat du nettoyage](.github/images/data-cleaning.png)
+![Résultat du nettoyage](images/data-cleaning.png)
 
 ### 3. Extraction des aspects
 
@@ -104,7 +104,7 @@ Le modèle de sentiment est construit avec PySpark ML :
 
 **457 478 phrases** ont été utilisées pour l’entraînement. L’AUC mesurée sur les étiquettes faibles est de **0,758**.
 
-![Évaluation du sentiment](.github/images/sentiment-analysis.png)
+![Évaluation du sentiment](images/sentiment-analysis.png)
 
 ### 5. Score par marque et confiance
 
@@ -121,12 +121,12 @@ Les scores sont accompagnés d’intervalles de confiance. Une ligne est signal�
 
 Le job final de recommandation a été exécuté sur un cluster **Spark Standalone 3.5.1** à deux ordinateurs.
 
-| Machine | Rôle Spark        | Ressources indiquées dans la configuration du job                    |
-| :------ | :---------------- | :------------------------------------------------------------------- |
-| PC 1    | Master + Driver   | Master sur le port `7077` ; le Driver lance le job et écrit le CSV   |
-| PC 2    | Worker + Executor | Worker configuré avec des cœurs et de la mémoire dédiés à l’executor |
+| Machine | Rôle Spark | Ressources indiquées dans la configuration du job |
+|:--|:--|:--|
+| PC 1 | Master + Driver | Master sur le port `7077` ; le Driver lance le job et écrit le CSV |
+| PC 2 | Worker + Executor | Worker configuré avec des cœurs et de la mémoire dédiés à l’executor |
 
-![Architecture du cluster Spark](.github/images/spark-cluster-architecture.png)
+![Architecture du cluster Spark](images/spark-cluster-architecture.png)
 
 ### Déroulement d’une exécution
 
@@ -138,7 +138,7 @@ Le job final de recommandation a été exécuté sur un cluster **Spark Standalo
 
 La présentation documente notamment un Worker configuré avec **2 cœurs et 3 Go**, ainsi qu’une relance ultérieure avec **4 cœurs et 4 Go**. Ces valeurs correspondent à des exécutions/configurations différentes et ne doivent pas être interprétées comme une configuration unique et constante.
 
-![Journal du Worker Spark](.github/images/spark-worker.png)
+![Journal du Worker Spark](images/spark-worker.png)
 
 ## Recommandations et résultats
 
@@ -146,27 +146,27 @@ Le job Spark filtre les groupes avec au moins **500 avis**, classe les marques p
 
 Le fichier de sortie documenté contient **687 lignes**. Les champs présentés comprennent le type de produit, l’aspect, le rang, la marque, le score, les bornes de l’intervalle et le nombre d’observations.
 
-![Exemple de sortie de recommandation](.github/images/brand-recommendations.png)
+![Exemple de sortie de recommandation](images/brand-recommendations.png)
 
 ### Exemple de classement global pour les ordinateurs portables
 
 La présentation donne également un classement pondéré pour les ordinateurs portables, construit à partir des aspects batterie (0,5), performance (0,3) et prix (0,2).
 
-| Rang | Marque  | Score pondéré |
-| ---: | :------ | ------------: |
-|    1 | Acer    |        0,6252 |
-|    2 | SAMSUNG |        0,6232 |
-|    3 | Toshiba |        0,6131 |
-|    4 | ASUS    |        0,5960 |
-|    5 | MSI     |        0,5837 |
-|    6 | Apple   |        0,5750 |
-|    7 | Lenovo  |        0,5705 |
-|    8 | HP      |        0,5538 |
-|    9 | Dell    |        0,5328 |
+| Rang | Marque | Score pondéré |
+|--:|:--|--:|
+| 1 | Acer | 0,6252 |
+| 2 | SAMSUNG | 0,6232 |
+| 3 | Toshiba | 0,6131 |
+| 4 | ASUS | 0,5960 |
+| 5 | MSI | 0,5837 |
+| 6 | Apple | 0,5750 |
+| 7 | Lenovo | 0,5705 |
+| 8 | HP | 0,5538 |
+| 9 | Dell | 0,5328 |
 
-![Classement pondéré des marques de laptops](.github/images/brand-ranking.png)
+![Classement pondéré des marques de laptops](images/brand-ranking.png)
 
-_Ce classement pondéré est un résultat distinct du fichier de 687 lignes produit par le job Top 5 du cluster._
+*Ce classement pondéré est un résultat distinct du fichier de 687 lignes produit par le job Top 5 du cluster.*
 
 ## Évaluation et limites
 
@@ -183,16 +183,16 @@ Ces éléments constituent des limites de l’approche actuelle et des pistes d�
 
 ## Technologies et outils
 
-| Domaine                    | Technologies                            |
-| :------------------------- | :-------------------------------------- |
-| Langage                    | Python                                  |
-| Collecte                   | Google Colab, `requests`, `gzip`        |
-| Stockage                   | Parquet, PyArrow, Google Drive          |
-| Traitement distribué       | Apache Spark 3.5.1, PySpark             |
-| Analyse de sentiment       | PySpark ML, TF-IDF, Logistic Regression |
-| Calculs finaux             | pandas, NumPy                           |
-| Export des recommandations | CSV                                     |
-| Cluster                    | Spark Standalone                        |
+| Domaine | Technologies |
+|:--|:--|
+| Langage | Python |
+| Collecte | Google Colab, `requests`, `gzip` |
+| Stockage | Parquet, PyArrow, Google Drive |
+| Traitement distribué | Apache Spark 3.5.1, PySpark |
+| Analyse de sentiment | PySpark ML, TF-IDF, Logistic Regression |
+| Calculs finaux | pandas, NumPy |
+| Export des recommandations | CSV |
+| Cluster | Spark Standalone |
 
 ## Structure du dépôt
 
@@ -211,8 +211,6 @@ brand-recommendation-spark/
 │   └── 08_performance/
 ├── output/
 ├── presentation/
-├── .github/
-│   └── images/
 ├── .gitignore
 └── README.md
 ```
@@ -220,9 +218,8 @@ brand-recommendation-spark/
 - `code/` : scripts et notebooks organisés par étape du pipeline.
 - `output/` : résultats, journaux et graphiques générés par le projet.
 - `presentation/` : présentation HTML du projet.
-- `.github/images/` : illustrations utilisées dans le README.
 
-> Les images de documentation sont rangées dans `.github/images/` afin de ne pas encombrer la racine du dépôt.
+> Le répertoire des résultats du projet est référencé sous son nom actuel : `output/`.
 
 ## Données
 
@@ -242,6 +239,6 @@ Projet Big Data · Année universitaire 2026–2027
 <div align="center">
 
 **Recommandation de marques avec Apache Spark**  
-_ESEN · Projet Big Data · 2026–2027_
+*ESEN · Projet Big Data · 2026–2027*
 
 </div>
