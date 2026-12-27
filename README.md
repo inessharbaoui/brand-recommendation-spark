@@ -8,7 +8,7 @@
 
 <br/>
 
-![Pipeline du projet](images/project-overview.png)
+![Pipeline du projet](assets/docs/project-overview.png)
 
 **Ines Harbaoui · Maram Joubali · Nawres Medfai**
 
@@ -65,7 +65,7 @@ La collecte a été exécutée dans Google Colab à l’aide de Python. Le fichi
 - **71 fichiers Parquet** générés.
 - Volume stocké indiqué dans la présentation : **3,12 Go**.
 
-![Collecte des données](images/data-collection.png)
+![Collecte des données](assets/docs/data-collection.png)
 
 ### 2. Nettoyage avec PySpark
 
@@ -81,7 +81,7 @@ Les données ont été lues depuis les fichiers Parquet, puis nettoyées avec Py
 | Après nettoyage | 13 674 395 |
 | Supprimés | 166 868 |
 
-![Résultat du nettoyage](images/data-cleaning.png)
+![Résultat du nettoyage](assets/docs/data-cleaning.png)
 
 ### 3. Extraction des aspects
 
@@ -104,7 +104,7 @@ Le modèle de sentiment est construit avec PySpark ML :
 
 **457 478 phrases** ont été utilisées pour l’entraînement. L’AUC mesurée sur les étiquettes faibles est de **0,758**.
 
-![Évaluation du sentiment](images/sentiment-analysis.png)
+![Évaluation du sentiment](assets/docs/sentiment-analysis.png)
 
 ### 5. Score par marque et confiance
 
@@ -126,7 +126,7 @@ Le job final de recommandation a été exécuté sur un cluster **Spark Standalo
 | PC 1 | Master + Driver | Master sur le port `7077` ; le Driver lance le job et écrit le CSV |
 | PC 2 | Worker + Executor | Worker configuré avec des cœurs et de la mémoire dédiés à l’executor |
 
-![Architecture du cluster Spark](images/spark-cluster-architecture.png)
+![Architecture du cluster Spark](assets/docs/spark-cluster-architecture.png)
 
 ### Déroulement d’une exécution
 
@@ -138,7 +138,7 @@ Le job final de recommandation a été exécuté sur un cluster **Spark Standalo
 
 La présentation documente notamment un Worker configuré avec **2 cœurs et 3 Go**, ainsi qu’une relance ultérieure avec **4 cœurs et 4 Go**. Ces valeurs correspondent à des exécutions/configurations différentes et ne doivent pas être interprétées comme une configuration unique et constante.
 
-![Journal du Worker Spark](images/spark-worker.png)
+![Journal du Worker Spark](assets/docs/spark-worker.png)
 
 ## Recommandations et résultats
 
@@ -146,7 +146,7 @@ Le job Spark filtre les groupes avec au moins **500 avis**, classe les marques p
 
 Le fichier de sortie documenté contient **687 lignes**. Les champs présentés comprennent le type de produit, l’aspect, le rang, la marque, le score, les bornes de l’intervalle et le nombre d’observations.
 
-![Exemple de sortie de recommandation](images/brand-recommendations.png)
+![Exemple de sortie de recommandation](assets/docs/brand-recommendations.png)
 
 ### Exemple de classement global pour les ordinateurs portables
 
@@ -164,7 +164,7 @@ La présentation donne également un classement pondéré pour les ordinateurs p
 | 8 | HP | 0,5538 |
 | 9 | Dell | 0,5328 |
 
-![Classement pondéré des marques de laptops](images/brand-ranking.png)
+![Classement pondéré des marques de laptops](assets/docs/brand-ranking.png)
 
 *Ce classement pondéré est un résultat distinct du fichier de 687 lignes produit par le job Top 5 du cluster.*
 
